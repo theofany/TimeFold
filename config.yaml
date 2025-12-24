@@ -1,0 +1,100 @@
+# Konfigurasi Timefold: assign truk + jadwal harian per depot, dengan
+# batas jam buka dan kebutuhan equipment per customer.
+
+days:
+  - id: 1
+    label: Day 1
+  - id: 2
+    label: Day 2
+
+# Jam yang diperbolehkan untuk slot pengantaran (0-23). Jika kosong, pakai 0..23.
+allowed_hours: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+
+depots:
+  # max_daily_liters: batas liter per hari
+  # open_hour / close_hour: jam buka tutup (inklusif, 24h format)
+  # required_equipment: daftar equipment yang wajib dimiliki truk
+  - id: 1
+    name: Depot A
+    max_daily_liters: 2500
+    open_hour: 7
+    close_hour: 15
+    required_equipment: [pump]
+  - id: 2
+    name: Depot B
+    max_daily_liters: 2200
+    open_hour: 8
+    close_hour: 16
+    required_equipment: [pump, meter]
+  - id: 3
+    name: Depot C
+    max_daily_liters: 2000
+    open_hour: 6
+    close_hour: 18
+    required_equipment: [meter]
+
+trucks:
+  # Prioritas penggunaan: kapasitas besar lebih disukai (32k > 24k > 16k > 10k > 8k > 5k).
+  - id: 1
+    name: Titan
+    capacity_liters: 32000
+    rtt_hours: 6.0     # round-trip time (jam) terminal-customer-terminal
+    equipment: [pump, meter]
+    fixed_cost: 5
+    initial_load_liters: 0
+  - id: 2
+    name: Goliath
+    capacity_liters: 24000
+    rtt_hours: 5.5
+    equipment: [pump]
+    fixed_cost: 4
+    initial_load_liters: 0
+  - id: 3
+    name: Colossus
+    capacity_liters: 16000
+    rtt_hours: 5.0
+    equipment: [pump, meter]
+    fixed_cost: 3
+    initial_load_liters: 0
+  - id: 4
+    name: Ranger
+    capacity_liters: 10000
+    rtt_hours: 4.0
+    equipment: [pump]
+    fixed_cost: 2
+    initial_load_liters: 0
+  - id: 5
+    name: Falcon
+    capacity_liters: 8000
+    rtt_hours: 3.5
+    equipment: [meter]
+    fixed_cost: 2
+    initial_load_liters: 0
+  - id: 6
+    name: Swift
+    capacity_liters: 5000
+    rtt_hours: 3.0
+    equipment: [pump]
+    fixed_cost: 1
+    initial_load_liters: 0
+
+shipments:
+  # Sisa liter per depot yang harus dikirim, solver akan pilih truk + hari + jam (slot).
+  - id: 1
+    destination: Depot A
+    quantity_liters: 18000
+  - id: 2
+    destination: Depot A
+    quantity_liters: 5000
+  - id: 3
+    destination: Depot B
+    quantity_liters: 7000
+  - id: 4
+    destination: Depot B
+    quantity_liters: 9000
+  - id: 5
+    destination: Depot C
+    quantity_liters: 6000
+  - id: 6
+    destination: Depot C
+    quantity_liters: 4000

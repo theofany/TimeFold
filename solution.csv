@@ -1,0 +1,7 @@
+day,destination,quantity_liters,truck,truck_capacity,slot_hour,arrival_hour_est,rtt_hours,equipment
+Day 1,Depot A,18000,Titan,32000,7,9.50,6.00,"meter,pump"
+Day 2,Depot A,5000,Swift,5000,8,9.00,3.00,pump
+Day 2,Depot B,7000,Colossus,16000,9,11.00,5.00,"meter,pump"
+Day 1,Depot B,9000,Titan,32000,13,15.50,6.00,"meter,pump"
+Day 2,Depot C,6000,Colossus,16000,10,12.00,5.00,"meter,pump"
+Day 1,Depot C,4000,Titan,32000,7,9.50,6.00,"meter,pump"
